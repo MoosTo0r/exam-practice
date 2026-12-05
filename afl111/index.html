@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFL111 MCQ Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+/* VOICE: calm study tool, quick to use between classes
+   IDEA: the university's Moodle quiz page, rebuilt as a clean copybook you can redo endlessly
+   PICTURE: the working quiz card itself, Arabic set large in Naskh
+   COLOUR and TYPE: AOU teal band, white page, saffron accent; Plex Sans Arabic UI + Noto Naskh for questions
+   LAYOUT: one centred column, max 760px, stacks naturally on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1716);--ink:light-dark(#14211f,#e6efed);--mute:light-dark(#5b6b68,#93a6a2);--line:light-dark(#dfe7e5,#24332f);--soft:light-dark(#f2f7f6,#152321);--teal:light-dark(#0d5c58,#58c0b5);--band:light-dark(#0d5c58,#0b2f2c);--acc:light-dark(#d99a00,#f0b429);--ok:light-dark(#1d7f53,#4cc38a);--okbg:light-dark(#e6f5ec,#123226);--bad:light-dark(#c03a33,#ff7b72);--badbg:light-dark(#fcebe9,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif;direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#062522)}
+.btn:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;position:relative;overflow:hidden}
+header .wrap{padding-block:28px 26px;position:relative}
+header h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:700;text-wrap:balance}
+header p{margin:6px 0 0;opacity:.85;max-width:52ch}
+.glyph{position:absolute;inset-inline-end:-10px;top:-38px;font:700 190px/1 "Noto Naskh Arabic",serif;color:rgba(255,255,255,.08);pointer-events:none;user-select:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.stat{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.1}
+.stat span{font-size:13px;opacity:.85}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header>
+  <div class="glyph" aria-hidden="true">ع</div>
+  <div class="wrap">
+    <h1>AFL111 Arabic practice</h1>
+    <p>All your past-paper questions plus practice from Books 1 and 2, sorted by topic. Progress saves in this browser.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<style>
+main{padding-block:24px 48px}
+h2{font-size:20px;margin:28px 0 10px;line-height:1.2}
+h2:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.chip small{color:var(--mute);margin-inline-start:4px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#062522)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.8}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.go{margin-top:22px;padding:16px;border-radius:14px;background:var(--soft);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.go strong{font-size:17px}
+.tlist{display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:12px;align-items:center;font-size:15px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.trow em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.confirm{display:none;margin-top:10px;padding:12px;border-radius:10px;background:var(--badbg)}
+.confirm.on{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toggle{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.toggle input{width:20px;height:20px;accent-color:var(--teal)}
+</style>
+<main class="wrap">
+  <section id="home">
+    <h2>Topics</h2>
+    <div class="chips" id="topics"></div>
+    <div class="row" style="margin-top:8px"><button class="chip" id="allT">Select all</button><button class="chip" id="noneT">Clear</button></div>
+
+    <h2>Source</h2>
+    <div class="chips" id="sources"></div>
+    <div class="row" style="margin-top:8px"><button class="chip" id="pastOnly">Past papers only</button><button class="chip" id="allS">Everything</button></div>
+
+    <h2>How many</h2>
+    <div class="chips" id="counts"></div>
+    <label class="toggle"><input type="checkbox" id="shuf" checked> Shuffle question order</label>
+
+    <div class="go">
+      <strong id="pool">—</strong>
+      <div class="row">
+        <button class="btn" id="missedBtn">Practise missed</button>
+        <button class="btn pri" id="start">Start practice</button>
+      </div>
+    </div>
+
+    <h2>Progress by topic</h2>
+    <div class="tlist" id="tlist"></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="reset">Reset progress</button></div>
+    <div class="confirm" id="confirm"><span>Erase all saved answers on this device?</span><button class="btn" id="yesReset">Yes, reset</button><button class="btn" id="noReset">Keep</button></div>
+  </section>
+
+<style>
+#quiz,#done{display:none}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qtop .n{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600}
+.prog{height:6px;background:var(--line);border-radius:9px;margin:12px 0 18px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.card{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,28px);background:var(--bg)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.qtext{font-size:clamp(22px,4.6vw,28px);line-height:1.7;margin:0 0 18px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;min-height:56px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:clamp(19px,4vw,23px);line-height:1.5}
+.opt .k{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:16px;font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;display:none}
+.fb.on{display:block}
+.fb.good{background:var(--okbg)}.fb.badf{background:var(--badbg)}
+.fb b{display:block;margin-bottom:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.keys{color:var(--mute);font-size:13px;margin-top:12px}
+@media(max-width:600px){.keys{display:none}}
+</style>
+  <section id="quiz">
+    <div class="qtop"><button class="btn" id="exit">← Exit</button><span class="n" id="qn"></span></div>
+    <div class="prog"><i id="pbar"></i></div>
+    <div class="card">
+      <div class="tags" id="qtags"></div>
+      <p class="qtext ar" id="qtext" lang="ar"></p>
+      <div class="opts ar" id="opts" lang="ar"></div>
+      <div class="fb" id="fb"></div>
+    </div>
+    <div class="nav"><button class="btn" id="prev">Previous</button><button class="btn pri" id="next">Next</button></div>
+    <p class="keys">Keys: 1–4 to answer, Enter for next.</p>
+  </section>
+
+<style>
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--soft)}
+.ring{width:120px;height:120px;flex:none}
+.score h2{margin:0;font-size:clamp(26px,5vw,34px)}
+.miss{margin-top:20px;display:grid;gap:10px}
+.mi{border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.mi .ar{font-size:20px;line-height:1.7}
+.mi p{margin:4px 0 0;font-size:15px}
+.mi .y{color:var(--bad)}.mi .c{color:var(--ok);font-weight:600}
+</style>
+  <section id="done">
+    <div class="score"><svg class="ring" id="ring" viewBox="0 0 120 120"></svg><div><h2 id="headline"></h2><p id="sub" style="margin:4px 0 0;color:var(--mute)"></p></div></div>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="retry">Retry the ones I missed</button><button class="btn" id="again">New practice</button><button class="btn" id="homeBtn">Home</button></div>
+    <h2 id="missH">Review</h2>
+    <div class="miss" id="miss"></div>
+  </section>
+</main>
+
+<script>
+{
+const T={snd:'Letters, sounds & spelling',sun:'Sun & moon letters',taa:'Taa marbūṭa & maftūḥa',qw:'Question words',dem:'Demonstratives',pron:'Pronouns (ضمير)',rel:'Relative pronouns',sent:'Noun, verb, particle & sentence types',verb:'Verb types (past, present, command)',nak:'Nakira & maʿrifa',zarf:'Adverbs of time & place',prep:'Prepositions',conj:'Conjunctions',irab:'Subject, object & iḍāfa',nasb:'Verb particles (أن, لن, كي, لـ)',num:'Singular, dual & plural',voc:'Vocabulary & meanings',yn:'نعم / لا / بلى',time:'Days, months, seasons & directions',read1:'Story: airport & market (Book 1)',read2:'Story: family & hospital (Book 2)'};
+const S={quiz:'Quiz screenshots',mta:'Midterm (MTA)',prof:"Professor Aala's doc",bank:'Compiled bank',book:'Book practice',extra:'Extra practice'};
+const TF='صحيح|خطأ';
+// [topic, source, question, options, correct index, explanation]
+const RAW=[
+['snd','quiz','حرفُ الطاء (ط) حرفٌ مُفخَّم.',TF,0,'ط is a heavy (emphatic) letter, like ص ض ظ ق.'],
+['snd','quiz','حرفُ الظاء (ظ) حرفٌ مُفخَّم.',TF,0,'ظ is one of the heavy letters.'],
+['snd','quiz','حرفُ القاف (ق) حرفٌ مُرقَّق.',TF,1,'ق is heavy (مفخَّم), so this statement is false.'],
+['snd','quiz','حرفُ الدال (د) حرفٌ مُرقَّق.',TF,0,'د is a light (مرقَّق) letter.'],
+['snd','quiz','أكمل الحرف الناقص: ـــيّارة','أ|ف|س|ن',2,'سيّارة = car.'],
+['sun','bank','كلمة (الشمس) تبدأ بلامٍ ......','شمسيّة|قمريّة',0,'The ل is silent and the ش doubles: ash-shams.'],
+['sun','bank','كلمة (القمر) تبدأ بلامٍ ......','شمسيّة|قمريّة',1,'The ل is pronounced: al-qamar.'],
+['sun','bank','كلمة (الكتاب) تبدأ بلامٍ ......','شمسيّة|قمريّة',1,'The ل is pronounced: al-kitāb. ك is a moon letter.'],
+
+['qw','quiz','...... لونُ السماء؟','مَنْ|ما|هل|أين',1,'ما asks "what" about things, not people.'],
+['qw','quiz','...... الساعةُ الآن؟ الواحدةُ ظهرًا.','هل|كيف|كم|متى',2,'كم الساعةُ الآن؟ = What time is it now?'],
+['qw','quiz','...... حضرَ بالأمس؟','ما|مَنْ',1,'مَنْ = who. We ask about a person.'],
+['qw','quiz','...... نجحَ في الاختبار؟','كيف|مَنْ|أين|ما',1,'مَنْ = who. The answer would be a person.'],
+['qw','quiz','...... حالُكَ؟','كم|ماذا|مَنْ|كيف',3,'كيف حالُك؟ = How are you?'],
+['qw','quiz','...... كان الاختبارُ الأول؟ كان سهلًا.','هل|مَنْ|كيف|كم',2,'The answer describes a state (easy), so the question is كيف (how).'],
+['qw','quiz','...... تُقلِعُ الطائرة؟','مَنْ|أين|هذا|متى',3,'متى = when.'],
+['qw','quiz','...... تحبُّ أكلَ المشويّات؟ نعم، أحبُّ أكلَ المشويّات.','كيف|كم|هل|مَنْ',2,'The answer is نعم, so it is a yes/no question with هل.'],
+['qw','bank','...... أكلَ الولدُ الطعام؟ أكلَ الولدُ الطعامَ لأنّه جائع.','كم|هل|لماذا|أين',2,'The answer gives a reason (لأنّه = because), so the question is لماذا (why).'],
+['qw','bank','...... استغرقت الرحلة؟ استغرقت الرحلةُ ثلاثَ ساعات.','كم|كيف|مَنْ|أين',0,'كم asks about an amount, here how long.'],
+['qw','bank','...... تدرسُ؟ أدرسُ لِأنجحَ في الاختبار.','ماذا|لماذا|متى|أين',1,'The answer gives a purpose, so the question is لماذا.'],
+
+['dem','quiz','...... طالبٌ في الجامعة العربيّة المفتوحة.','هذا|هذه',0,'طالب is masculine singular, so هذا.'],
+['dem','quiz','...... طالباتٌ في الجامعة.','هذا|هذه|ما|هؤلاء',3,'طالبات is plural (people), so هؤلاء.'],
+
+['pron','quiz','...... أدرسُ في الجامعة العربيّة المفتوحة.','هي|أنا',1,'أدرسُ starts with أ, which is the verb form for أنا.'],
+['pron','quiz','...... طالبٌ في الجامعة.','أنا|نحنُ|أنتِ',0,'طالب is masculine singular. نحن needs a plural and أنتِ is feminine.'],
+['pron','quiz','...... أصدقاءُ أوفياء.','هُنَّ|أنا|نحنُ|أنتَ',2,'أصدقاء is a masculine plural, so نحن. هُنَّ is feminine plural.'],
+['pron','quiz','...... طالباتٌ مجتهدات.','هُم|هُنَّ',1,'طالبات is feminine plural, so هُنَّ.'],
+['pron','quiz','...... طالباتٌ في الجامعة.','هو|هُنَّ|أنتِ',1,'Feminine plural, so هُنَّ.'],
+['pron','quiz','...... تُحبّانِ الرياضة.','هو|نحنُ|أنتما',2,'تُحبّان with ت is the "you two" form, so أنتما. (The real quiz offered هُما instead of هو. هما تُحبّان is also correct for two women, but the quiz expected أنتما.)'],
+['pron','quiz','تقولُ فاتن: ...... طالبةٌ مجتهدة.','أنا|هُنَّ',0,'فاتن is talking about herself, so أنا.'],
+['pron','quiz','يوسفُ ...... جامعيّ.','طالب|طالبة',0,'يوسف is a man, so the masculine طالب.'],
+['pron','quiz','الضمير (أنا) ضميرٌ متّصل.',TF,1,'أنا stands alone as a word, so it is منفصل (separate).'],
+['pron','quiz','الضمير (أنا) ضميرٌ منفصل.',TF,0,'Correct: أنا is a separate pronoun.'],
+['pron','quiz','الضمير (نَ) في (يَنجحْنَ) ضميرٌ متّصل.',TF,0,'نون النسوة is attached to the verb, so it is متّصل.'],
+['pron','quiz','الضمير (تُ) ضميرٌ متّصل.',TF,0,'تُ as in كتبتُ is attached to the verb.'],
+['pron','mta','واحدٌ من الضمائر الآتية ليس للمخاطَب:','أنا|أنتما|أنتِ|أنتنَّ',0,'أنا is the speaker (متكلّم). The others all mean "you".'],
+['pron','mta','ضمير المخاطَب: هو الاسم الذي وُضِع ليدلّ على المتكلّم، مثل (أنا).','صحيح|خطأ',1,'That definition is for ضمير المتكلّم. The مخاطَب pronoun means "you", e.g. أنتَ.'],
+['pron','mta','املأ الفراغ بالضمير المناسب: العمّالُ أَخْلَصُــ...ـا في العمل.','ي|و',1,'أخلصوا: the واو الجماعة is used for a masculine plural subject.'],
+['pron','mta','ألفُ الاثنين من ضمائر الجرّ المتّصلة. هذه العبارة:','صحيحة|خطأ',1,'ألف الاثنين (as in كتبا) is a subject pronoun, so it is a رفع pronoun, not جرّ.'],
+['pron','mta','كافُ الخطاب وهاءُ الغائب إذا اتّصلت بالفعل فهي في محلّ جرّ. هذه العبارة:','صحيحة|خطأ',1,'Attached to a verb (أكرمكَ، رأيتُه) they are objects, so in محلّ نصب. They are جرّ after a noun or preposition.'],
+['rel','mta','الطالبُ الذي نجحَ في الامتحان. عندما نشير بهذه العبارة إلى المثنّى المذكّر تصبح:','هاتان الطالبتان اللتان نجحتا في الامتحان|هذان الطالبان الذين نجحوا في الامتحان|هذان الطالبان اللذان نجحا في الامتحان|هؤلاء الطلّاب الذين نجحوا في الامتحان',2,'Masculine dual: هذان + الطالبان + اللذان + نجحا.'],
+['rel','mta','القصصُ ...... في مكتبتي مُسلّية. الاسم الموصول المناسب هو:','اللاتي|الذي|اللتان|التي',3,'A non-human plural is treated as feminine singular, so التي.'],
+
+['prep','quiz','يخرجُ الناسُ ... الحدائقِ ... أجلِ الاستمتاعِ ... الترفيه.','إلى، من، لـ|إلى، لـ، و|بـ، في، و|بـ، من، و',1,'يخرج الناس إلى الحدائق لِأجلِ الاستمتاع والترفيه.'],
+['time','quiz','تقعُ مدينةُ جدّة ...... المملكة العربيّة السعوديّة.','شرق|شمال|جنوب|غرب',3,'Jeddah is on the Red Sea, in the west.'],
+['time','bank','على البوصلة، الحرف (N) يشير إلى جهة ......','الشمال|الجنوب|الشرق|الغرب',0,'N = North = الشمال.'],
+
+['irab','quiz','الكتابُ ......','مفيدٌ|مفيدٍ|مفيدًا',0,'This is the خبر (predicate), which is مرفوع, so مفيدٌ.'],
+['irab','quiz','الطلّابُ يذاكرونَ الدروسَ. (الدروس) مفعولٌ به منصوب.',TF,0,'الدروس receives the action and takes a fatha, so it is the object.'],
+['irab','quiz','الطلّابُ يكتبونَ الواجبَ. (الواجب) مفعولٌ به منصوب.',TF,0,'الواجبَ is the object and takes a fatha.'],
+['irab','quiz','(سورُ الحديقةِ): الحديقة مضافٌ إليه.',TF,0,'الحديقةِ comes second and takes a kasra, so it is the مضاف إليه.'],
+['irab','mta','هذا كتابُ خالدٍ. إعراب كلمة (خالد) هنا:','فاعل|صفة|مضاف إليه|مضاف',2,'كتاب is the مضاف, and خالدٍ (with kasra) is the مضاف إليه.'],
+['irab','mta','المضاف: اسمٌ أُضيف إلى ما قبله.',TF,1,'That describes the مضاف إليه. The مضاف is the first word.'],
+['irab','mta','يأتي (الفاعل) ...... دائمًا.','مرفوعًا|مجرورًا|منصوبًا|مجزومًا',0,'The subject (فاعل) is always مرفوع.'],
+['zarf','quiz','في: تُقلِعُ الطائرةُ فجرًا، كلمة (فجرًا):','ظرف زمان|ظرف مكان|مفعول به',0,'فجرًا tells us when, so it is ظرف زمان.'],
+['zarf','quiz','أقمتُ في مكّة شهرًا، كلمة (شهرًا):','ظرف مكان|ظرف زمان|مفعول به',1,'شهرًا tells us how long (time), so it is ظرف زمان.'],
+['nasb','quiz','أنتَ تدرسُ لِتنجحَ في الاختبار. الفعل المضارع المنصوب هو:','تدرسُ|تنجحَ',1,'لِـ (lām of purpose) makes تنجحَ منصوب (fatha).'],
+['nasb','quiz','ضع في الفراغ حرف النصب المناسب: آكلُ الطعامَ ...... أشبعَ.','أنْ|لنْ|لِـ',2,'آكلُ الطعامَ لِأشبعَ = I eat so I get full. A full-mark attempt chose لِـ. (One compiled answer key says أنْ, which does not fit here.)'],
+['nasb','quiz','ضع في الفراغ حرف النصب المناسب: أذاكرُ الدروسَ ...... أنجحَ.','كي|لن|أن',0,'أذاكر الدروس كي أنجحَ = I study so that I pass.'],
+['nasb','mta','جئتُ ...... أتعلّمَ العربيّة.','أنْ|لنْ|كي|لأنّ',2,'جئتُ كي أتعلّمَ = I came in order to learn.'],
+['nasb','mta','الظلمُ لن ...... طويلًا.','يدومُ|يدُمْ|يدومَ|تدومُ',2,'لن makes the present verb منصوب, so it takes a fatha: يدومَ.'],
+['nasb','mta','لن ...... خالدٌ اليومَ إلى الجامعة. الفعل المناسب هو:','يحضرُ|يحضرَ|يحضرْ|يحضرونَ',1,'After لن the verb is منصوب: يحضرَ.'],
+['sent','quiz','رتّب الكلمات لتكوّن جملةً مفيدة: (إلى، صديقي، موعدنا، الوقت، في، المناسب، حضر)','صديقي إلى موعدنا في المناسب الوقت حضر|إلى موعدنا صديقي حضر في المناسب الوقت|صديقي إلى حضر موعدنا في المناسب الوقت|حضر صديقي إلى موعدنا في الوقت المناسب',3,'Verb, then subject, then the rest. The adjective comes after its noun: الوقت المناسب.'],
+['irab','mta','سلّمتُ على ...... العادلين.','الحاكمات|الحاكمان|الحاكمون|الحاكمين',3,'After على the noun is مجرور, and it must match العادلين, so الحاكمين.'],
+['snd','quiz','كُتبت الهمزة المتطرّفة في كلمة (لؤلؤ) على واو لأنّ ما قبلها:','مفتوح|مكسور|ساكن|مضموم',3,'The letter before the final hamza has a damma, and damma goes with واو.'],
+
+['voc','quiz','قائدُ الطائرة ...... إلى الركّاب.','يسألُ|زيدٌ|بسلامٍ|يتحدّثُ',3,'The pilot speaks to the passengers: يتحدّثُ إلى.'],
+['num','quiz','مفرد كلمة (طالبات) هو:','تلميذات|تلميذة|تلميذ|طالبة',3,'طالبات → طالبة.'],
+['num','quiz','مفرد كلمة (طلّاب) هو:','طالب|تلميذ|طالبة|تلميذات',0,'طلّاب → طالب. A full-mark attempt chose طالب.'],
+['num','mta','مفرد كلمة (رياض) هو:','روضة|رضى|راضٍ|رياضة',0,'رياض (gardens) → روضة.'],
+['voc','quiz','ضدّ كلمة (نسيتُ): تذكّرتُ.',TF,0,'نسي (forget) is the opposite of تذكّر (remember).'],
+['voc','mta','مضادّ (الإساءة):','الشتم|الإحسان|التجارب|النسيان',1,'إساءة (doing harm) is the opposite of إحسان (doing good).'],
+['voc','mta','مرادف كلمة (الإفراط) هو:','البخل|الإقلال|الإكثار|التوسّط',2,'إفراط = excess, the same as إكثار.'],
+['voc','mta','مرادف كلمة (صَرْف) في جملة: التبذيرُ صرفُ المال من غير حاجة.','إفهام|ادّخار|إنفاق|إجادة',2,'صرف المال = spending money = إنفاق.'],
+['voc','mta','سكّان البادية أو الصحراء هم:','المتناثرة|البدو|الحضر|الساحل',1,'البدو are desert people; الحضر are town people.'],
+
+['time','quiz','في السنةِ أربعةُ فصول.',TF,0,'الشتاء، الربيع، الصيف، الخريف.'],
+['time','bank','...... من فصول السنة.','الشتاء|يناير|محرّم|أكتوبر',0,'The others are months.'],
+['time','bank','السبت، ثمّ الأحد، ثمّ الاثنين، ثمّ الثلاثاء. هذا الترتيب صحيح.',TF,0,'The week runs السبت، الأحد، الاثنين، الثلاثاء، الأربعاء، الخميس، الجمعة.'],
+['time','bank','محرّم، ثمّ صفر، ثمّ ربيع الأوّل. هذا الترتيب صحيح.',TF,0,'These are the first three Hijri months, in order.'],
+
+['yn','prof','أجبْ بالإثبات: هل الطالبُ مجتهد؟','نعم|لا|بلى',0,'هل + agreeing → نعم.'],
+['yn','prof','أجبْ بالنفي: هل ذهبتَ إلى المدرسة؟','نعم|لا|بلى',1,'هل + saying no → لا.'],
+['yn','prof','أجبْ بالنفي: ألم تكتبِ الواجب؟','نعم|لا|بلى',0,'A negative question that you confirm (I did not write it) → نعم.'],
+['yn','prof','أجبْ بالإثبات: هل المعلّمُ حاضر؟','نعم|لا|بلى',0,'هل + agreeing → نعم.'],
+['yn','prof','أجبْ بالنفي: هل قرأتَ الكتاب؟','نعم|لا|بلى',1,'هل + saying no → لا.'],
+['yn','prof','أجبْ بالإثبات: ألم تذهبْ إلى الجامعة؟','نعم|لا|بلى',2,'A negative question answered positively (yes, I did go) → بلى.'],
+['yn','prof','أجبْ بالنفي: ألم تقرأِ الكتاب؟','نعم|لا|بلى',0,'Confirming the negative (I did not read it) → نعم.'],
+['yn','prof','أجبْ بالإثبات: هل وصلتِ الطائرة؟','نعم|لا|بلى',0,'هل + agreeing → نعم.'],
+['yn','prof','أجبْ بالنفي: هل أكلتَ الطعام؟','نعم|لا|بلى',1,'هل + saying no → لا.'],
+['yn','prof','أجبْ بالإثبات: أليسَ الطالبُ مجتهدًا؟','نعم|لا|بلى',2,'Negative question (أليس) answered positively → بلى.'],
+['yn','prof','أجبْ بالنفي: أليسَ الجوُّ باردًا؟','نعم|لا|بلى',0,'Confirming the negative (it is not cold) → نعم.'],
+['yn','prof','أجبْ بالإثبات: ألا تحبُّ القراءة؟','نعم|لا|بلى',2,'Negative question (ألا) answered positively → بلى.'],
+['yn','prof','أجبْ بالنفي: هل ذهبتَ إلى المطعم؟','نعم|لا|بلى',1,'هل + saying no → لا.'],
+['yn','prof','أجبْ بالإثبات: ألم يصلِ المسافر؟','نعم|لا|بلى',2,'Negative question answered positively (yes, he arrived) → بلى.'],
+['yn','prof','أجبْ بالنفي: ألم تكتبِ الرسالة؟','نعم|لا|بلى',0,'Confirming the negative → نعم.'],
+
+['read1','book','ما اسم المضيفة في مطار الكويت الدولي؟','زيد|ثريّا|أحمد|سارة',1,'مُضيفةُ الطائرة اسمُها ثريّا.'],
+['read1','book','ماذا تعملُ ثريّا؟','قائدة طائرة|مضيفة طيران|طبيبة|معلّمة',1,'ثريّا مضيفةُ الطائرة (flight attendant).'],
+['read1','book','أين يعملُ أحمد؟','في مطار الكويت الدولي|في سوق المباركيّة|في المدرسة|في المستشفى',0,'أعملُ في مطار الكويت الدولي — Ahmed works at the airport.'],
+['read1','book','ماذا تحملُ الطائرات؟','المسافرين والأمتعة|الوجبات فقط|الأسماك|الطاولات',0,'تحملُ الطائراتُ المسافرين والأمتعة (passengers and luggage).'],
+['read1','book','إلى أين تُرافقُ ثريّا المسافرين؟','إلى البوّابة|إلى السوق|إلى المطعم|إلى غرفة القيادة',0,'تُرافقُ ثريّا المسافرين إلى البوّابة (the gate).'],
+['read1','book','على ماذا تحرصُ ثريّا؟','على راحة المسافرين|على الأمتعة|على الطاولات|على البوّابة',0,'تحرصُ ثريّا على راحةِ المسافرين.'],
+['read1','book','مَن يقدّمُ الوجباتِ للمسافرين؟','أحمد|زيد|ثريّا|قائد الطائرة',2,'تُقدّمُ ثريّا للمسافرين وجباتٍ لذيذة.'],
+['read1','book','متى تُقلِعُ الطائرة؟','بعد ساعة|بعد ساعتين|بعد ثلاث ساعات|الآن',1,'يقولُ موظّفُ المطار: تُقلِعُ الطائرةُ بعدَ ساعتين.'],
+['read1','book','مَن يقول: تُقلِعُ الطائرةُ بعدَ ساعتين؟','موظّف المطار|ثريّا|زيد|المسافرون',0,'It is the airport employee (موظّف المطار).'],
+['read1','book','لماذا نربطُ حزامَ المقعد؟','من أجل السلامة|من أجل الطعام|لأنّ الطائرة كبيرة|لنتحدّثَ',0,'For safety: من أجل السلامة.'],
+['read1','book','ماذا قدّمت ثريّا للمسافرين؟','الوجبات والمشروبات|الأمتعة|الكتب|الأزهار',0,'قدّمت ثريّا الوجباتِ والمشروباتِ اللذيذةَ إلى المسافرين.'],
+['read1','book','مَن هو قائدُ الطائرة؟','أحمد|زيد|ثريّا|محمّد',1,'زيدٌ قائدُ الطائرة.'],
+['read1','book','مَن يتحدّثُ إلى الرُّكّاب؟','زيد|ثريّا|أحمد|موظّف المطار',0,'يتحدّثُ زيدٌ (the pilot) إلى الرُّكّاب.'],
+['read1','book','كم استغرقت الرحلة؟','ساعتين|ثلاث ساعات|أربع ساعات|ساعة',1,'استغرقت الرحلةُ ثلاثَ ساعات.'],
+['read1','book','كيف هبطت الطائرة؟','بسلامٍ|بسرعةٍ|بصعوبةٍ|ببطءٍ',0,'يقول زيد: هبطت الطائرةُ بسلام (safely).'],
+['read1','book','سوقُ المباركيّة من معالم الكويت ......','الشهيرة|القديمة|الجديدة|الصغيرة',0,'سوقُ المباركيّة من معالم الكويت الشهيرة (famous).'],
+['read1','book','سوقُ المباركيّة سوقٌ ......','تجاريّة شعبيّة|حديثة|صغيرة|فارغة',0,'سوقُ المباركيّة سوقٌ تجاريّةٌ شعبيّة.'],
+['read1','book','هناك تجدُ أمامكَ كلَّ ما تحتاجُ إليه من سِلَعٍ بسعرٍ ......','مناسب|غالٍ|كبير|قديم',0,'بسعرٍ مناسب = at a reasonable price.'],
+['read1','book','في سوق المباركيّة عددٌ كبيرٌ من ......','المنازل|المسافرين|المطاعم|الطائرات',2,'في سوق المباركيّة عددٌ كبيرٌ من المطاعم والمقاهي. (Book listening exercise.)'],
+['read1','book','وُضِعَتْ في داخل المطاعم ......','كلمات|طاولات|طائرات|مضيفات',1,'المطاعم مزوّدة بطاولات. (Book listening exercise.)'],
+['read1','book','ماذا وضعَ العمّالُ على الطاولات؟','المناديل والأزهار|الأسماك|الأمتعة|الكتب',0,'وضعَ العمّالُ عليها المناديلَ والأزهار (napkins and flowers).'],
+['read1','book','كيف وُضِعَت الطاولات؟','متقاربة بشكلٍ جميل|بعيدة عن بعضها|في الشارع|خارج السوق',0,'الطاولاتُ متقاربةٌ بشكلٍ جميل.'],
+['read1','book','في الخلفِ صالاتٌ ......','للطالبات|للطاولات|للمطارات|للعائلات',3,'في الخلف صالاتٌ للعائلات. (Book listening exercise.)'],
+['read1','book','أين ذهبتم بعد الطعام؟','إلى سوق اللحوم|إلى المطار|إلى البيت|إلى الجامعة',0,'بعدَ الطعام ذهبنا إلى سوق اللحوم.'],
+['read1','book','كيف عُرِضَت اللحوم؟','بشكلٍ ظاهرٍ للزبائن|في الثلاجة|بسعرٍ غالٍ|في الخلف',0,'أنواعُ اللحوم معروضةٌ بشكلٍ ظاهرٍ للزبائن (clearly visible).'],
+['read1','book','أين يقعُ سوقُ الخضار؟','إلى جوار سوق اللحوم|بعيدًا عن السوق|خارج السوق|أمام المطار',0,'سوقُ الخضار إلى جوار (next to) سوق اللحوم.'],
+['read1','book','كيف كانت حالةُ الخضار والفواكه؟','طازجة|قديمة|غالية|قليلة',0,'كلُّ شيءٍ طازج (fresh).'],
+['read1','book','من الخضار والفواكه في السوق:','الطماطم والخيار والعنب والتفّاح|السمك واللحم|المناديل والأزهار|الوجبات والمشروبات',0,'الطّماطمُ والخيارُ والعنبُ والتفّاح.'],
+['read1','book','أين ذهبتم بعد سوق اللحوم؟','إلى سوق الأسماك|إلى المطعم|إلى المطار|إلى البيت',0,'بعد ذلك ذهبنا لنشاهدَ الأسماك.'],
+['read1','book','ماذا شاهدتم من الأسماك؟','كلّ الأنواع المعروفة وحتّى الغريبة|نوعًا واحدًا فقط|لا شيء|الأسماك الميّتة',0,'الأسماكُ الحيّةُ الطازجةُ من كلِّ الأنواع المعروفة وحتّى الغريبة.'],
+['read1','book','كم استغرقت رحلتُكم إلى السوق؟','من السادسة حتّى العاشرة|ثلاث ساعات|ساعتين|من العاشرة حتّى السادسة',0,'استغرقت الرحلةُ من السادسة حتّى العاشرة.'],
+['read1','book','بماذا تنصحوننا؟','أن تذهبوا وتشاهدوا السوقَ بأنفسكم|ألّا تذهبوا إلى السوق|أن تأكلوا في المطار|أن تشتروا السمك فقط',0,'ننصحُكم أن تذهبوا وتشاهدوا السوقَ بأنفسِكم.'],
+['read1','book','ما معنى كلمة (رائع)؟','جميلٌ جدًّا|سيّئ|عاديّ|صغير',0,'منظرٌ رائع = an amazing view.'],
+['num','book','مفرد كلمة (المطاعم) هو:','المطعم|المقهى|الطاولة|الصالة',0,'المطاعم → المطعم.'],
+['num','book','مفرد كلمة (زبائن) هو:','زبون|زبونة|زبد|زائر',0,'زبائن (customers) → زبون.'],
+['num','book','مفرد كلمة (أسواق) هو:','سوق|ساق|سائق|سواق',0,'أسواق → سوق.'],
+['num','book','مفرد كلمة (فواكه) هو:','فاكهة|فكه|فاكه|فواكي',0,'فواكه → فاكهة.'],
+['snd','quiz','حرفُ الضاد (ض) من الحروف المرقّقة.',TF,1,'ض is a heavy (مفخّم) letter.'],
+['snd','quiz','حرفُ الفاء (ف) من الحروف المرقّقة.',TF,0,'ف is a light (مرقّق) letter.'],
+['snd','quiz','المدّة عبارة عن همزتين، الأولى منهما متحرّكة والثانية ساكنة.',TF,0,'آ = أَ + أْ, a moving hamza followed by a still one.'],
+['snd','quiz','الشدّة (ـّ) عبارة عن حرفٍ واحد.',TF,1,'A shadda is two of the same letter: the first ساكن and the second متحرّك.'],
+['snd','quiz','التنوين يأتي في آخر الكلمة.',TF,0,'Tanwīn (ـٌ ـٍ ـً) always sits on the last letter.'],
+['sun','quiz','اللام القمريّة تُكتَب ولا تُنطَق.',TF,1,'The moon ل is written AND pronounced (al-qamar).'],
+['sun','quiz','اللام الشمسيّة تُكتَب ولا تُنطَق.',TF,0,'The sun ل is written but silent (ash-shams).'],
+['sun','quiz','اختر الكلمة التي تبدأ باللام الشمسيّة:','المسجد|الكتاب|الرحمن|الكعبة',2,'الرّحمن: ر is a sun letter, so the ل is silent (ar-raḥmān).'],
+['time','quiz','في السنة ......','ثلاثة فصول|فصلان|أربعة فصول|كلّ ما ذُكر صحيح',2,'There are four seasons.'],
+['time','quiz','في الأسبوع ......','ثلاثة أيّام|سبعة أيّام|أربعة أيّام|خمسة أيّام',1,'A week has seven days.'],
+['time','quiz','من شهور السنة الهجريّة:','النجم|مارس|ربيع الأوّل|مايو',2,'مارس and مايو are Gregorian months; ربيع الأوّل is Hijri.'],
+['dem','quiz','...... الطالبةُ مجتهدة.','هذه|هاتان|هذا|هؤلاء',0,'الطالبة is feminine singular, so هذه.'],
+['dem','quiz','...... الكتابُ مفيد.','هذان|هاتان|هذا|هؤلاء',2,'الكتاب is masculine singular, so هذا.'],
+['dem','quiz','...... الطلّابُ نجحوا في الاختبار.','هذان|هاتان|هذا|هؤلاء',3,'الطلّاب is plural, so هؤلاء.'],
+['dem','quiz','نجحَ ...... الطلّابُ في الاختبار.','هذان|هاتان|هذا|هؤلاء',3,'Plural, so هؤلاء.'],
+['qw','quiz','السؤال: ...... أنتَ؟ الجواب: أنا طالب.','ما|هل|مَنْ|أين',2,'مَن أنت؟ = Who are you?'],
+['irab','quiz','جاءت ...... (أكمل الناقص)','الطالبة|الطالب|الطلّاب|الطالبان',0,'جاءت has the feminine ت, so the subject is الطالبة.'],
+['sent','quiz','تخيّر العنصر المختلف:','في|نجح|سافر|قال',0,'في is a preposition (حرف); the others are verbs.'],
+['prep','quiz','نجحتُ ...... الاختبار.','عن|في|على|إلى',1,'نجحتُ في الاختبار = I passed the test.'],
+['prep','quiz','سافرتُ ...... المدينة المنوّرة ...... مكّة.','عن - إلى|من - على|من - إلى|إلى - في',2,'from … to = من … إلى.'],
+['sent','quiz','رتّب الكلمات في جملة: (الشهيرة - سوق - الكويت - المباركيّة - من - معالم)','معالم الكويت من المباركيّة الشهيرة سوق|سوق المباركيّة من معالم الكويت الشهيرة|الكويت من معالم المباركيّة سوق الشهيرة|المباركيّة من معالم الكويت سوق الشهيرة',1,'سوقُ المباركيّة من معالم الكويت الشهيرة — the book\'s opening line.'],
+['sun','book','اختر الكلمة التي تبدأ باللام القمريّة:','الصديق|الطائرة|القمر|الدولة',2,'ق is a moon letter, so the ل is pronounced: al-qamar. The others start with sun letters.'],
+['sun','book','كلمة (الطائرة) تبدأ بلامٍ ......','شمسيّة|قمريّة',0,'ط is a sun letter: aṭ-ṭāʾira, with a shadda on the ط.'],
+['sun','book','الحرف الذي يأتي بعد اللام الشمسيّة يكون ......','مُشدَّدًا|ساكنًا|مكسورًا|محذوفًا',0,'Book rule: the letter after a sun ل carries a shadda, as in الشَّمس.'],
+['taa','book','أكمل بالتاء أو الهاء المناسبة: فاطمـ...','ة|ت|ه',0,'A girl\'s name ending in -a takes the tied taa ة.'],
+['taa','book','أكمل: هي طالبـ... مجتهدة.','ة|ت|ه',0,'طالبة: the feminine ending on a noun is ة.'],
+['taa','book','أكمل: كتبْـ... الواجبَ المنزليّ (أنا).','ة|تُ|ه',1,'كتبتُ: the taa on a verb is always open (ت).'],
+['taa','book','أكمل: قالَـ... فاطمةُ.','ة|ت|ه',1,'قالتْ: the feminine marker on a past verb is an open ت.'],
+['taa','book','أكمل: أنـ... طالبةٌ ممتازة.','ة|تِ|ه',1,'أنتِ: pronouns use the open ت.'],
+['taa','book','أيّ كلمة تنتهي بتاءٍ مربوطة؟','كتبتْ|بنات|مدرسة|بيوت',2,'مدرسة ends in ة. بنات and بيوت end in an open ت.'],
+['taa','book','التاء في كلمة (طالبات) تاءٌ ......','مربوطة|مفتوحة',1,'The plural ending ـات always uses the open ت.'],
+['taa','book','التاء المربوطة تُنطَق هاءً عند الوقف.',TF,0,'When you stop on مدرسة you say madrasah.'],
+['taa','book','أيّ كلمة تنتهي بالهاء (ه) وليس بالتاء المربوطة؟','فاطمة|شجرة|وجه|جامعة',2,'وجه ends in a real ه, which never turns into ت when you add an ending.'],
+['sent','book','الكلمة ثلاثة أقسام:','اسم وفعل وحرف|ماضٍ ومضارع وأمر|مبتدأ وخبر وفاعل|مفرد ومثنّى وجمع',0,'Book rule: الكلمة ثلاثة أقسام: اسم، وفعل، وحرف.'],
+['sent','book','كلمة (الأسد) ......','اسم|فعل|حرف',0,'It names an animal, so it is a noun (اسم).'],
+['sent','book','كلمة (ذهبَ) ......','اسم|فعل|حرف',1,'It shows an action with time, so it is a verb (فعل).'],
+['sent','book','كلمة (على) ......','اسم|فعل|حرف',2,'على has no meaning alone, so it is a particle (حرف).'],
+['sent','book','الحرف لا يفيد معنًى مستقلًّا، بل يظهر معناه عند استعماله في كلام.',TF,0,'That is the book\'s definition of الحرف.'],
+['sent','book','الجملة الاسميّة هي الجملة التي تبدأ بـ ......','اسم|فعل|حرف جرّ|حرف عطف',0,'A nominal sentence starts with a noun; a verbal sentence starts with a verb.'],
+['sent','book','(فريدٌ يجري في النادي) جملةٌ ......','اسميّة|فعليّة',0,'It starts with the noun فريد.'],
+['sent','book','(دخلَ المسافرون الطائرةَ) جملةٌ ......','اسميّة|فعليّة',1,'It starts with the verb دخلَ.'],
+['sent','book','(سوقُ المباركيّة سوقٌ شعبيّة) جملةٌ ......','اسميّة|فعليّة',0,'It starts with the noun سوق.'],
+['sent','book','(يتحدّثُ قائدُ الطائرة إلى الرّكّاب) جملةٌ ......','اسميّة|فعليّة',1,'It starts with the verb يتحدّثُ.'],
+['verb','book','الفعل يُقسَم إلى:','ماضٍ ومضارع وأمر|اسم وفعل وحرف|مفرد ومثنّى وجمع|نكرة ومعرفة',0,'Book: وينقسم الفعل إلى ماضٍ ومضارعٍ وأمر، مثل ذهبَ، يذهبُ، اذهبْ.'],
+['verb','book','(ذهبَ) فعلٌ ......','ماضٍ|مضارع|أمر',0,'An action that already happened: past (ماضٍ).'],
+['verb','book','(يذهبُ) فعلٌ ......','ماضٍ|مضارع|أمر',1,'It starts with ي, a present-tense letter: مضارع.'],
+['verb','book','(اذهبْ) فعلٌ ......','ماضٍ|مضارع|أمر',2,'It asks someone to do something: أمر.'],
+['verb','book','(نظِّفْ سيّارتَك) الفعل (نظِّفْ) فعلُ ......','ماضٍ|مضارع|أمر',2,'A command: clean your car.'],
+['verb','book','الفعل المضارع لا بدّ أن يبدأ بأحد أحرف المضارعة، وهي:','أ، ن، ي، ت|ب، ت، ث، ج|م، ن، و، ي|ا، ل، م، هـ',0,'Book: الهمزة والنون والياء والتاء (أنيت).'],
+['verb','book','فعل الأمر يُطلَب به حصول شيء في الزمن ......','الماضي|الحاضر|المستقبل',2,'Book: فعل الأمر هو كلّ فعل يُطلَب به حصول شيء في الزمن المستقبل.'],
+['verb','book','أيّ كلمة فعلٌ مضارع؟','كتبَ|يكتبُ|اكتبْ|كاتب',1,'يكتبُ starts with ي. كاتب is a noun.'],
+['verb','book','المضارع من (جلسَ) هو:','يجلسُ|اجلسْ|جالس|مجلس',0,'جلسَ → يجلسُ (book verb table).'],
+['verb','book','الأمر من (كتبَ) هو:','يكتبُ|كاتب|اكتبْ|مكتوب',2,'كتبَ → اكتبْ.'],
+['verb','book','حوّل إلى الماضي: تنظرُ الأمُّ إلى طفلِها.','نظرت الأمُّ إلى طفلِها|انظري إلى طفلِك|تنظرين إلى طفلِك|ستنظرُ الأمُّ إلى طفلِها',0,'نظرتْ is the past form (book exercise).'],
+['verb','book','نحنُ ...... في المدرسة. (يعملُ)','أعملُ|نعملُ|يعملون|تعملين',1,'With نحن the present verb starts with ن.'],
+['nak','book','كلمة (كتابٌ) اسمٌ ......','نكرة|معرفة',0,'No ال and not specific: نكرة (a book).'],
+['nak','book','كلمة (الكتابُ) اسمٌ ......','نكرة|معرفة',1,'With ال it is specific: معرفة (the book).'],
+['nak','book','كلمة (الكويت) اسمٌ ......','نكرة|معرفة',1,'A place name is معرفة (book exercise).'],
+['nak','book','الضمير (أنا) ......','نكرة|معرفة',1,'Pronouns are always معرفة (book: أنا — معرفة، ضمير).'],
+['nak','book','كلمة (طالبةٌ) اسمٌ ......','نكرة|معرفة',0,'No ال, not specific: نكرة.'],
+['nak','book','كلمة (فاتنُ) اسمٌ ......','نكرة|معرفة',1,'A person\'s name is معرفة.'],
+['nak','book','اجعل (قمرٌ) معرفةً:','القمرُ|قمرًا|قمرٍ|أقمار',0,'Add ال: القمرُ (book exercise).'],
+['nak','book','أيّ كلمة نكرة؟','البيت|فاتن|هذا|مدرسةٌ',3,'مدرسةٌ has tanwīn and no ال. The others are معرفة.'],
+['nak','book','(كتابُ زيدٍ): كلمة (كتاب) هنا ......','نكرة|معرفة',1,'It becomes specific by being added to زيد (إضافة): Zaid\'s book.'],
+['zarf','book','يذهبُ طارقٌ إلى عملِه صباحًا. كلمة (صباحًا):','ظرف زمان|ظرف مكان|مفعول به',0,'صباحًا tells us when.'],
+['zarf','book','يجتمعُ أفرادُ الأسرة في فناء المنزل مساءً. كلمة (مساءً):','ظرف زمان|ظرف مكان|مفعول به',0,'مساءً tells us when.'],
+['zarf','book','تُقلِعُ الطائرةُ بعدَ ساعتين. كلمة (بعدَ):','ظرف زمان|ظرف مكان|حرف جرّ',0,'بعدَ ساعتين tells us when.'],
+['zarf','book','هناك تجدُ أمامَكَ كلَّ ما تحتاجُ إليه. كلمة (أمامَ):','ظرف زمان|ظرف مكان|فعل',1,'أمامَ (in front of) tells us where.'],
+['zarf','book','يقعُ مستشفى مبارك مقابلَ الدائريّ الرابع. كلمة (مقابلَ):','ظرف زمان|ظرف مكان|فاعل',1,'مقابلَ (opposite) tells us where.'],
+['zarf','extra','جلستُ خلفَ صديقي. كلمة (خلفَ):','ظرف زمان|ظرف مكان|مفعول به',1,'خلفَ (behind) tells us where.'],
+['zarf','extra','أيّ كلمة ظرف مكان؟','فوقَ|أمسِ|صباحًا|مساءً',0,'فوقَ (above) is a place; the others are times.'],
+['zarf','extra','أيّ كلمة ظرف زمان؟','تحتَ|أمامَ|ليلًا|خلفَ',2,'ليلًا (at night) is a time; the others are places.'],
+['prep','book','تُرافِقُ ثريّا المسافرين ...... البوّابة.','إلى|على|عن|في',0,'تُرافقُ ثريّا المسافرين إلى البوّابة (book).'],
+['prep','book','جلسَ المسافرون ...... مقاعدِهم.','إلى|على|من|عن',1,'جلسَ المسافرون على مقاعدهم (book).'],
+['prep','book','واحدٌ ممّا يلي ليس من حروف الجرّ:','من|على|في|ثُمَّ',3,'ثمّ is a conjunction (حرف عطف). Book: حروف الجرّ منها من، عن، إلى، على، في.'],
+['conj','book','من حروف العطف:','الواو، الفاء، ثُمّ|من، إلى، على|أنْ، لنْ، كي|هل، ما، مَن',0,'Book: حروف العطف منها الواو، والفاء، وثُمّ.'],
+['conj','book','من الخضار والفواكه: الطّماطمُ ...... الخيارُ ...... العنبُ.','و، و|في، في|على، على|لن، لن',0,'الطماطمُ والخيارُ والعنبُ: و joins the list.'],
+['conj','book','انزلقت قدمُ كاملٍ، ...... سقطَ على الأرض.','فـ|في|عن|لن',0,'فسقطَ: الفاء shows what happened right after.'],
+['conj','extra','حرف العطف في جملة: دخلَ أحمدُ ثمّ ثريّا.','ثمّ|دخلَ|أحمدُ|ثريّا',0,'ثمّ links the two names (and then).'],
+['conj','extra','أيّ كلمة حرف عطف؟','الفاء|من|في|لن',0,'الفاء is a conjunction. من and في are prepositions; لن is a نصب particle.'],
+['conj','book','يشربون الشايَ ...... القهوةَ ...... العصيرَ.','و، و|من، من|إلى، إلى|ثمّ، لن',0,'يشربون الشايَ والقهوةَ والعصيرَ (book).'],
+['rel','extra','الطالبُ ...... نجحَ مجتهدٌ.','الذي|التي|اللذان|الذين',0,'Masculine singular: الذي.'],
+['rel','extra','الطالبةُ ...... نجحت مجتهدةٌ.','الذي|التي|اللتان|اللاتي',1,'Feminine singular: التي.'],
+['rel','extra','الطالبان ...... نجحا مجتهدان.','الذين|اللذان|اللتان|الذي',1,'Masculine dual: اللذان.'],
+['rel','extra','الطالبتان ...... نجحتا مجتهدتان.','اللتان|اللذان|التي|اللاتي',0,'Feminine dual: اللتان.'],
+['rel','extra','الطلّابُ ...... نجحوا مجتهدون.','الذي|اللذان|الذين|اللاتي',2,'Masculine plural: الذين.'],
+['rel','extra','الطالباتُ ...... نجحْنَ مجتهداتٌ.','الذين|اللاتي|التي|اللتان',1,'Feminine plural: اللاتي.'],
+['pron','extra','في (رأيتُكَ) الكاف ضميرٌ في محلّ ......','رفع|نصب|جرّ',1,'Attached to a verb as its object: نصب.'],
+['pron','extra','في (كتابُهُ) الهاء ضميرٌ في محلّ ......','رفع|نصب|جرّ',2,'Attached to a noun (his book): جرّ, as مضاف إليه.'],
+['pron','extra','الضمير (هو) ......','متّصل|منفصل',1,'هو stands alone as a word: منفصل.'],
+['pron','book','...... يتحدّثُ إلى الرّكّاب. (زيد)','هو|هي|هم|أنتَ',0,'زيد is one male: هو.'],
+['pron','book','...... يُخطِّطونَ للقيام برحلة.','هو|هي|هم|هما',2,'يخطّطون is masculine plural: هم.'],
+['num','book','مفرد كلمة (الطاولات) هو:','الطاولة|الطاول|الطاولان|طاولات',0,'الطاولات → الطاولة (book).'],
+['num','book','مفرد كلمة (الأزهار) هو:','الزهرة|الأزهر|زهور|الزاهر',0,'الأزهار → الزهرة (book).'],
+['num','book','مفرد كلمة (أصدقاء) هو:','صديق|صداقة|صدق|أصدق',0,'أصدقاء → صديق.'],
+['num','book','جمع كلمة (طبيب) هو:','أطبّاء|طبيبان|طبّ|طبيبة',0,'طبيب → أطبّاء.'],
+['num','book','المثنّى المذكّر من (مهندس) هو:','مهندسان|مهندسون|مهندسات|مهندسة',0,'Dual: add ـان → مهندسان (book table).'],
+['num','book','جمع المذكّر السالم من (مهندس) هو:','مهندسون|مهندسان|مهندسات|مهندسة',0,'Add ـون → مهندسون.'],
+['num','book','جمع المؤنّث السالم من (مهندسة) هو:','مهندسون|مهندستان|مهندسات|مهندس',2,'Replace ة with ـات → مهندسات.'],
+['read2','book','مَن رَبُّ الأسرة؟','قاسم|طارق|كامل|فاتن',0,'قاسمٌ هو ربُّ الأسرة.'],
+['read2','book','أين تعيشُ الأسرة؟','في العاصمة|في لندن|في المدينة الصناعيّة|في الجابريّة',0,'تعيشُ هذه الأسرةُ في العاصمة.'],
+['read2','book','ماذا يقول قاسم عن أسرته؟','نحن أسرةٌ مترابطة|نحن أسرةٌ كبيرة|نحن أسرةٌ غنيّة|نحن أسرةٌ مسافرة',0,'يقول قاسم: نحن أسرةٌ مترابطة (close-knit).'],
+['read2','book','مَن الابنُ الأكبرُ في العائلة؟','طارق|كامل|قاسم|نوال',0,'طارقٌ الابنُ الأكبرُ في العائلة.'],
+['read2','book','ماذا يعملُ طارق؟','ميكانيكيًّا في المدينة الصناعيّة|طبيبًا في المستشفى|معلّمًا في المدرسة|موظّفًا في المطار',0,'يعملُ ميكانيكيًّا في المدينة الصناعيّة.'],
+['read2','book','متى يذهبُ طارقٌ إلى عمله؟','صباحًا|مساءً|ظهرًا|ليلًا',0,'يذهبُ طارقٌ إلى عمله صباحًا.'],
+['read2','book','أين يعملُ صديقُ طارق؟','في لندن|في الكويت|في الورشة|في الجامعة',0,'له صديقٌ يعملُ في لندن.'],
+['read2','book','ماذا تدرسُ فاتن؟','مادّة الفنون الجميلة|الطبّ|الهندسة|اللغة الإنجليزيّة',0,'أدرسُ مادّةَ الفنون الجميلة.'],
+['read2','book','أين تدرسُ فاتن؟','في جامعة الكويت|في الجامعة العربيّة المفتوحة|في لندن|في المدرسة',0,'...في جامعة الكويت.'],
+['read2','book','كم صديقةً لدى فاتن؟','صديقتان|ثلاث صديقات|صديقة واحدة|أربع صديقات',0,'لديّ صديقتان: نور ومنى.'],
+['read2','book','ماذا تتمنّى فاتن؟','أن تحصلَ على تقدير الامتياز|أن تسافرَ إلى لندن|أن تعملَ ميكانيكيّة|أن تشتريَ سيّارة',0,'فاتنُ تتمنّى أن تحصلَ على تقدير الامتياز.'],
+['read2','book','ما وظيفةُ نوال؟','ربّة البيت|طبيبة|معلّمة|ممرّضة',0,'نوالُ ربّةُ البيت.'],
+['read2','book','بماذا تساعدُ فاتنُ أمَّها؟','بكيّ الملابس|بطهو الطعام|بإصلاح السيّارة|بتعليم الأبناء',0,'تساعدُها فاتنُ في القيام بكيّ الملابس.'],
+['read2','book','كم عددُ أفراد الرحلة؟','خمسة أشخاص|ثمانية أشخاص|ثلاثة أشخاص|شخصان',0,'رحلة لخمسة أشخاص.'],
+['read2','book','متى ستذهبُ العائلةُ في رحلة؟','خلال عطلة الصيف|في الشتاء|يوم الجمعة|بعد ساعتين',0,'خلالَ عُطلة الصيف.'],
+['read2','book','الفِناء يتّسعُ لـ ...... أشخاص.','ثمانية|خمسة|ثلاثة|عشرة',0,'الفناءُ يتّسعُ لثمانيةِ أشخاص.'],
+['read2','book','متى تجتمعُ الأسرةُ في فناء المنزل؟','مساءً|صباحًا|ظهرًا|يوم الجمعة',0,'يجتمعُ أفرادُ الأسرة في فناء المنزل مساءً.'],
+['read2','book','ما المشروباتُ التي تتناولها الأسرة؟','الشاي والقهوة والعصير|الحليب فقط|الماء والعصير|القهوة فقط',0,'يشربون الشايَ والقهوةَ والعصير.'],
+['read2','book','ما عملُ قاسم في قصّة مستشفى مبارك؟','مهندس ميكانيكيّ يُصلح السيّارات|طبيب|مُسعِف|موظّف استقبال',0,'قاسمٌ مهندسٌ ميكانيكيّ، متخصّصٌ في إصلاح السيّارات.'],
+['read2','book','أين كان كاملٌ يلعب؟','قُرب الورشة|في المدرسة|في البستان|في المستشفى',0,'كاملٌ، الابنُ الأصغرُ لقاسم، يلعبُ قُربَ الورشة.'],
+['read2','book','ما سببُ سقوط كاملٍ على الأرض؟','انزلقت قدمُه|ضربَه صديقُه|كان مريضًا|سقطت عليه السيّارة',0,'فجأةً انزلقت قدمُ كاملٍ فسقطَ على الأرض.'],
+['read2','book','ماذا فعلَ قاسمٌ حين رأى ابنَه ممدّدًا على الأرض؟','طلبَ الإسعاف|ذهبَ إلى السوق|اتّصلَ بطارق|حملَه إلى البيت',0,'جرى قاسمٌ نحو ولده… طلبَ قاسمٌ الإسعاف.'],
+['read2','book','ما أقربُ مستشفى إلى الورشة؟','مستشفى مبارك|مستشفى الجابريّة|مستشفى الكويت|مستشفى لندن',0,'المُسعِف: أقربُ مستشفى؛ مستشفى مبارك.'],
+['read2','book','كيف لحقَ قاسمٌ بسيّارة الإسعاف؟','بسيّارته الخاصّة|بسيّارة أجرة|مشيًا|بالطائرة',0,'سألحقُ بكم بسيّارتي الخاصّة.'],
+['read2','book','أين يقعُ مستشفى مبارك؟','في منطقة الجابريّة، مقابل الدائريّ الرابع|في المدينة الصناعيّة|قرب سوق المباركيّة|بجوار المطار',0,'يقعُ مستشفى مبارك في منطقة الجابريّة، مقابلَ الدائريّ الرابع.'],
+['read2','book','مَن كان في انتظار سيّارة الإسعاف؟','موظّفو الاستقبال|أصدقاء كامل|طارق|نوال',0,'وكان موظّفو الاستقبال في انتظارها.'],
+['read2','book','ماذا طلبَ الطبيبُ من الممرّضة؟','أن تُجريَ له الفحوصَ اللازمة، وخاصّةً الأشعّة السينيّة|أن تنقلَه إلى البيت|أن تتّصلَ بأبيه|أن تُعطيَه الطعام',0,'يجبُ أن تُجريَ له الفحوص اللازمة، وخاصّةً الأشعّةَ السينيّة.'],
+['read2','book','مَن كانت مع قاسم حين وصل إلى المستشفى؟','زوجتُه|ابنتُه فاتن|الممرّضة|صديقتُه',0,'وصلَ قاسمٌ إلى المستشفى، وكانت زوجتُه معه.'],
+['read2','book','إلى أين تنقلُ الممرّضةُ كاملًا؟','إلى قسم الأشعّة|إلى البيت|إلى الورشة|إلى قسم الاستقبال',0,'المُمرّضةُ تنقلُه إلى قسم الأشعّة.'],
+['read2','book','ماذا قال الطبيبُ بعد أن نظرَ إلى صورة الأشعّة؟','لا توجد كسور، توجد رضوضٌ بسيطة|توجد كسورٌ كثيرة|يجب أن يبقى شهرًا|يحتاج إلى عمليّة',0,'اطمئنّي؛ لا توجد كسور، توجد رضوضٌ بسيطة.'],
+['read2','book','ماذا كان أصدقاءُ كاملٍ يحملون؟','الهدايا والأزهار|الكتب والأقلام|الطعام والشراب|الكرة',0,'وهم يحملون الهدايا والأزهار، ويرجون له الشفاءَ العاجل.'],
+['read2','book','متى خرجَ كاملٌ من المستشفى؟','بعد أيّامٍ قليلة|بعد شهر|في اليوم نفسه|بعد سنة',0,'وبعدَ أيّامٍ قليلة، خرجَ كاملٌ من المستشفى وهو بصحّةٍ جيّدة.']
+];
+const Q=RAW.map((r,i)=>({id:i+1,t:r[0],s:r[1],q:r[2],o:r[3].split('|'),a:r[4],e:r[5]}));
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const K='afl111.practice.v1';
+let st={stats:{}};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.stats)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const L='أبجد';
+const selT=new Set(Object.keys(T)),selS=new Set(Object.keys(S));
+let count=20,ses=null;
+
+const pool=()=>Q.filter(q=>selT.has(q.t)&&selS.has(q.s));
+const missed=()=>Q.filter(q=>st.stats[q.id]&&st.stats[q.id].l===0);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function renderHome(){
+  const ans=Object.keys(st.stats).length;
+  let c=0,w=0;for(const v of Object.values(st.stats)){c+=v.c;w+=v.w}
+  const acc=c+w?Math.round(c/(c+w)*100)+'%':'—';
+  $('stats').innerHTML=[[Q.length,'questions'],[ans,'tried'],[acc,'accuracy'],[missed().length,'to revisit']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('topics').innerHTML=Object.entries(T).map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="${selT.has(k)}"><span${k==='yn'?' class="ar"':''}>${v}</span><small>${Q.filter(q=>q.t===k).length}</small></button>`).join('');
+  $('sources').innerHTML=Object.entries(S).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${selS.has(k)}">${v}<small>${Q.filter(q=>q.s===k).length}</small></button>`).join('');
+  $('counts').innerHTML=[10,20,40,0].map(n=>`<button class="chip" data-c="${n}" aria-pressed="${count===n}">${n||'All'}</button>`).join('');
+  const p=pool().length,n=count?Math.min(count,p):p;
+  $('pool').textContent=p?`${n} of ${p} matching questions`:'Pick at least one topic and source';
+  $('start').disabled=!p;
+  const m=missed().length;$('missedBtn').textContent=`Practise missed (${m})`;$('missedBtn').disabled=!m;
+  $('tlist').innerHTML=Object.entries(T).map(([k,v])=>{const qs=Q.filter(q=>q.t===k),ok=qs.filter(q=>st.stats[q.id]&&st.stats[q.id].l===1).length,pc=Math.round(ok/qs.length*100);return`<div class="trow"><span${k==='yn'?' class="ar" style="text-align:left"':''}>${v}</span><div class="bar"><i style="width:${pc}%"></i></div><em>${ok}/${qs.length}</em></div>`}).join('');
+}
+function show(v){for(const s of['home','quiz','done'])$(s).style.display=s===v?'block':'none';window.scrollTo(0,0)}
+
+function begin(list){
+  const sh=$('shuf').checked;
+  const items=(sh?shuffle(list):list).map(q=>{const idx=q.o.map((_,i)=>i);const tf=q.o.length===2&&(q.o[0]==='صحيح'||q.o[0]==='صحيحة');return{id:q.id,ord:tf?idx:shuffle(idx),pick:null}});
+  ses={items,i:0};show('quiz');renderQ();
+}
+function renderQ(){
+  const it=ses.items[ses.i],q=byId[it.id],n=ses.items.length;
+  const done=ses.items.filter(x=>x.pick!==null),right=done.filter(x=>x.pick===byId[x.id].a).length;
+  $('qn').textContent=`${ses.i+1} / ${n} · ${right} correct`;
+  $('pbar').style.width=(done.length/n*100)+'%';
+  $('qtags').innerHTML=`<span class="tag">${T[q.t]}</span><span class="tag">${S[q.s]}</span>`;
+  $('qtext').textContent=q.q;
+  $('opts').innerHTML=it.ord.map((oi,k)=>{let c='';if(it.pick!==null){if(oi===q.a)c=' right';else if(oi===it.pick)c=' wrong'}return`<button class="opt${c}" data-o="${oi}" ${it.pick!==null?'disabled':''}><span class="k">${L[k]}</span><span>${q.o[oi]}</span></button>`}).join('');
+  const fb=$('fb');
+  if(it.pick===null){fb.className='fb'}else{
+    const ok=it.pick===q.a;fb.className='fb on '+(ok?'good':'badf');
+    fb.innerHTML=`<b>${ok?'Correct':'Not quite. Answer: <span class="ar">'+q.o[q.a]+'</span>'}</b><span>${q.e}</span>`;
+  }
+  $('prev').disabled=ses.i===0;
+  $('next').disabled=it.pick===null;
+  $('next').textContent=ses.i===n-1?'See results':'Next';
+}
+function answer(oi){
+  const it=ses.items[ses.i];if(it.pick!==null)return;
+  it.pick=oi;const q=byId[it.id],ok=oi===q.a;
+  const s=st.stats[q.id]||{c:0,w:0,l:0};ok?s.c++:s.w++;s.l=ok?1:0;st.stats[q.id]=s;save();
+  renderQ();$('next').focus();
+}
+function finish(){
+  const n=ses.items.length,miss=ses.items.filter(x=>x.pick!==byId[x.id].a),r=n-miss.length,pc=Math.round(r/n*100);
+  const C=2*Math.PI*50;
+  $('ring').innerHTML=`<circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${pc>=70?'var(--ok)':pc>=50?'var(--acc)':'var(--bad)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pc/100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${pc}%</text>`;
+  $('headline').textContent=pc===100?'Full marks':pc>=80?'Strong work':pc>=50?'Getting there':'Keep practising';
+  $('sub').textContent=`${r} of ${n} correct`;
+  $('retry').disabled=!miss.length;
+  $('missH').textContent=miss.length?`Review the ${miss.length} you missed`:'Nothing missed';
+  $('miss').innerHTML=miss.map(x=>{const q=byId[x.id];return`<div class="mi"><div class="ar">${q.q}</div><p>Your answer: <span class="ar y">${q.o[x.pick]??'—'}</span> · Correct: <span class="ar c">${q.o[q.a]}</span></p><p style="color:var(--mute)">${q.e}</p></div>`}).join('');
+  ses.miss=miss.map(x=>byId[x.id]);show('done');
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){selT.has(b.dataset.t)?selT.delete(b.dataset.t):selT.add(b.dataset.t);renderHome()}
+  else if(b.dataset.s){selS.has(b.dataset.s)?selS.delete(b.dataset.s):selS.add(b.dataset.s);renderHome()}
+  else if(b.dataset.c!==undefined){count=+b.dataset.c;renderHome()}
+  else if(b.dataset.o!==undefined){answer(+b.dataset.o)}
+});
+$('allT').onclick=()=>{Object.keys(T).forEach(k=>selT.add(k));renderHome()};
+$('noneT').onclick=()=>{selT.clear();renderHome()};
+$('pastOnly').onclick=()=>{selS.clear();['quiz','mta','prof','bank'].forEach(k=>selS.add(k));renderHome()};
+$('allS').onclick=()=>{Object.keys(S).forEach(k=>selS.add(k));renderHome()};
+$('start').onclick=()=>{let p=pool();if($('shuf').checked)p=shuffle(p);begin(count?p.slice(0,count):p)};
+$('missedBtn').onclick=()=>begin(missed());
+$('reset').onclick=()=>$('confirm').classList.add('on');
+$('noReset').onclick=()=>$('confirm').classList.remove('on');
+$('yesReset').onclick=()=>{st={stats:{}};save();$('confirm').classList.remove('on');renderHome()};
+$('prev').onclick=()=>{if(ses.i>0){ses.i--;renderQ()}};
+$('next').onclick=()=>{if(ses.i<ses.items.length-1){ses.i++;renderQ()}else finish()};
+$('exit').onclick=()=>{ses=null;renderHome();show('home')};
+$('retry').onclick=()=>begin(ses.miss);
+$('again').onclick=()=>$('start').click();
+$('homeBtn').onclick=()=>{renderHome();show('home')};
+document.addEventListener('keydown',e=>{
+  if($('quiz').style.display!=='block'||e.altKey||e.ctrlKey||e.metaKey)return;
+  const it=ses.items[ses.i];const k=parseInt(e.key,10);
+  if(k>=1&&k<=it.ord.length&&it.pick===null){answer(it.ord[k-1])}
+  else if(e.key==='Enter'&&it.pick!==null&&!e.target.closest('.opt')){e.preventDefault();$('next').click()}
+});
+renderHome();
+}
+</script>
+</body>
+</html>
