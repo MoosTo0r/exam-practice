@@ -399,7 +399,7 @@ const RAW=[
 ['read1','book','وُضِعَتْ في داخل المطاعم ......','كلمات|طاولات|طائرات|مضيفات',1,'Inside the restaurants there are tables. The story says the workers put napkins and flowers on the tables (طاولات وضعَ العمّالُ عليها المناديلَ والأزهار).'],
 ['read1','book','ماذا وضعَ العمّالُ على الطاولات؟','المناديل والأزهار|الأسماك|الأمتعة|الكتب',0,'The story says وضعَ العمّالُ عليها المناديلَ والأزهار = The workers put napkins and flowers on the tables.'],
 ['read1','book','كيف وُضِعَت الطاولات؟','متقاربة بشكلٍ جميل|بعيدة عن بعضها|في الشارع|خارج السوق',0,'The story says the tables are placed close together in a nice way: الطاولاتُ متقاربةٌ بشكلٍ جميل.'],
-['read1','book','في الخلفِ صالاتٌ ......','للطالبات|للطاولات|للمطارات|للعائلات',3,'At the back of the restaurants there are halls for families: في الخلف صالاتٌ للعائلات. (The word العائلات = families.)'],
+['read1','book','في الخلفِ صالاتٌ ......','للطالبات|للطاولات|للمطارات|للعائلات',3,'This is from the book\'s exercise on the market story: في الخلف صالاتٌ للعائلات (at the back there are halls for families). The story itself only says the halls at the back are close together (صالاتٌ متقاربةٌ).'],
 ['read1','book','أين ذهبتم بعد الطعام؟','إلى سوق اللحوم|إلى المطار|إلى البيت|إلى الجامعة',0,'The story says بعدَ الطعام ذهبنا إلى سوق اللحوم = After the food we went to the meat market.'],
 ['read1','book','كيف عُرِضَت اللحوم؟','بشكلٍ ظاهرٍ للزبائن|في الثلاجة|بسعرٍ غالٍ|في الخلف',0,'The story says أنواعُ اللحوم معروضةٌ بشكلٍ ظاهرٍ للزبائن = The types of meat are displayed clearly for the customers to see.'],
 ['read1','book','أين يقعُ سوقُ الخضار؟','إلى جوار سوق اللحوم|بعيدًا عن السوق|خارج السوق|أمام المطار',0,'The story says سوقُ الخضار إلى جوار سوق اللحوم = The vegetable market is next to the meat market. إلى جوار = next to.'],
@@ -564,7 +564,7 @@ const STORIES=[
 ['تَحرِصُ ثُريّا على راحةِ المسافرين','Thurayya takes care of the travellers\' comfort.'],
 ['تُقدِّمُ ثُريّا للمسافرين وجباتٍ لذيذةً','Thurayya serves the travellers delicious meals.'],
 ['يتحدَّثُ موظَّفُ المطارِ','The airport employee speaks.'],
-['موظَّفُ المطارِ يقولُ: تُقلِعُ الطائرةُ بعدَ ساعتين','The airport employee says: the plane takes off in two hours.'],
+['يقولُ موظَّفُ المطارِ: تُقلِعُ الطائرةُ بعدَ ساعتين','The airport employee says: the plane takes off in two hours.'],
 '—',
 ['دخلَ المسافرونَ الطائرةَ الكبيرةَ','The travellers entered the big plane.'],
 ['جلسَ المسافرونَ على مقاعدِهم، وربطَ المسافرونَ أحزمةَ المقاعدِ','The travellers sat in their seats, and the travellers fastened their seat belts.'],
@@ -672,12 +672,12 @@ const STORIES=[
 ];
 const RULES={
 snd:`<p>Arabic letters are either <b>heavy</b> (مُفخَّم, said with the back of the tongue raised, so they sound deep) or <b>light</b> (مُرقَّق).</p>
-<table><tr><th>Heavy (always)</th><td class="ar">خ ص ض غ ط ق ظ</td></tr><tr><th>Memory phrase</th><td class="ar">خُصَّ ضَغْطٍ قِظْ</td></tr><tr><th>Light</th><td>all the others, e.g. <span class="ar">د ف ك ب</span></td></tr></table>
+<table><tr><th>Heavy (always)</th><td class="ar">خ ص ض غ ط ق ظ</td></tr><tr><th>Memory phrase</th><td class="ar">خُصَّ ضَغْطٍ قِظْ</td></tr><tr><th>Light</th><td>most other letters, e.g. <span class="ar">د ف ك ب</span>; <span class="ar">ر</span>, <span class="ar">ل</span> and <span class="ar">ا</span> can be heavy or light depending on the word</td></tr></table>
 <p>Heavy and light partners: <span class="ar">ض</span> and <span class="ar">د</span>, <span class="ar">ظ</span> and <span class="ar">ذ</span>, <span class="ar">ص</span> and <span class="ar">س</span>, <span class="ar">ط</span> and <span class="ar">ت</span>, <span class="ar">ق</span> and <span class="ar">ك</span>.</p>
 <ul><li><b>Madda</b> <span class="ar">آ</span> = two hamzas, the first with a vowel and the second still: <span class="ar">آمن</span> = <span class="ar">أَأْمن</span>.</li>
 <li><b>Shadda</b> <span class="ar">ـّ</span> = two of the same letter, the first still and the second with a vowel: <span class="ar">سدَّ</span> = <span class="ar">سَدْ</span> + <span class="ar">دَ</span>.</li>
 <li><b>Tanwīn</b> <span class="ar">ـٌ ـٍ ـً</span> only comes on the last letter of a word: <span class="ar">بابٌ، بابٍ، بابًا</span>.</li>
-<li><b>Final hamza</b> sits on the letter that matches the vowel before it: after ḍamma on <span class="ar">ؤ</span> (<span class="ar">لؤلؤ</span>), after fatḥa on <span class="ar">أ</span>, after kasra on <span class="ar">ئ</span>.</li></ul>`,
+<li><b>Final hamza</b> sits on the letter that matches the vowel before it: after ḍamma on <span class="ar">ؤ</span> (<span class="ar">لؤلؤ</span>), after fatḥa on <span class="ar">أ</span>, after kasra on <span class="ar">ئ</span>, and after a still letter on the line by itself (<span class="ar">شيء</span>).</li></ul>`,
 sun:`<p>When <span class="ar">ال</span> comes before a word, the <span class="ar">ل</span> is either heard or silent, depending on the first letter of the word.</p>
 <table><tr><th>Sun letters (ل silent)</th><td class="ar">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</td></tr><tr><th>Moon letters (ل heard)</th><td class="ar">أ ب ج ح خ ع غ ف ق ك م هـ و ي</td></tr></table>
 <ul><li><b>Sun lām</b> (لام شمسيّة): written but not pronounced, and the next letter takes a shadda: <span class="ar">الشَّمس</span> = ash-shams, <span class="ar">الطّائرة</span>, <span class="ar">الرّحمن</span>.</li>
@@ -816,7 +816,7 @@ const DECKS=[
 ['مطار','airport'],['طائرة','plane','pl. طائرات'],['مسافر','traveller','pl. مسافرون'],['أمتعة','luggage'],['زميلة','(female) colleague'],['مُضيفة','flight attendant (f.)'],['بوّابة','gate'],['راحة','comfort, rest'],['وجبة','meal','pl. وجبات'],['موظّف','employee'],['تُقلِعُ','(it) takes off'],['هبطتْ','(it) landed'],['حزام المقعد','seat belt','pl. أحزمة المقاعد'],['رحلة','trip, flight'],['قائد الطائرة','the plane\'s captain, pilot'],['رُكّاب','passengers','sg. راكب'],['بسلام','safely'],
 ['معالم','landmarks'],['شهيرة','famous'],['تجاريّة','commercial'],['شعبيّة','traditional, popular'],['سِلَع','goods'],['سعر مناسب','reasonable price'],['مقاهي','cafés','sg. مقهى'],['مشويّات','grilled food'],['مناديل','napkins','sg. منديل'],['متقاربة','close together'],['صالات','halls','sg. صالة'],['معروضة','displayed'],['زبائن','customers','sg. زبون'],['إلى جوار','next to'],['طازج','fresh'],['منظر رائع','a wonderful sight'],['تأخّرنا','we were late']]},
 {id:'b2',name:'Family & hospital words',cards:[
-['أسرة','family','pl. أُسَر'],['تنتمي','(she) belongs'],['العاصمة','the capital'],['ربّ الأسرة','head of the family'],['مترابطة','close-knit'],['جامعيّة','university (student) (f.)'],['الفنون الجميلة','fine arts'],['تتمنّى','(she) wishes'],['تقدير الامتياز','excellent grade'],['الابن الأكبر','the eldest son'],['ميكانيكي','mechanic'],['المدينة الصناعيّة','the industrial city'],['ربّة البيت','housewife'],['طهو الطعام','cooking food'],['كيّ الملابس','ironing clothes'],['عطلة الصيف','the summer holiday'],['بستان','orchard'],['فِناء','courtyard'],['يتّسع لـ','has room for'],['الحلوى','sweets'],
+['أسرة','family','pl. أُسَر'],['تنتمي','(she) belongs'],['العاصمة','the capital'],['ربّ الأسرة','head of the family'],['مترابطة','close-knit'],['جامعيّة','university (adjective, f.)','طالبة جامعيّة = a university student'],['الفنون الجميلة','fine arts'],['تتمنّى','(she) wishes'],['تقدير الامتياز','excellent grade'],['الابن الأكبر','the eldest son'],['ميكانيكي','mechanic'],['المدينة الصناعيّة','the industrial city'],['ربّة البيت','housewife'],['طهو الطعام','cooking food'],['كيّ الملابس','ironing clothes'],['عطلة الصيف','the summer holiday'],['بستان','orchard'],['فِناء','courtyard'],['يتّسع لـ','has room for'],['الحلوى','sweets'],
 ['ورشة','workshop'],['إصلاح','repair'],['الابن الأصغر','the youngest son'],['انزلقتْ','(it) slipped'],['يصرخ','(he) screams'],['ممدّد','lying stretched out'],['الإسعاف','the ambulance (service)'],['المُسعِف','paramedic'],['ظهر','back'],['رِجْل','leg','dual رجلان'],['الاستقبال','reception'],['قسم الطوارئ','emergency department'],['المُمرِّضة','the nurse'],['الأشعّة السينيّة','X-rays'],['كسور','fractures','sg. كسر'],['رضوض','bruises'],['الهدايا','gifts','sg. هديّة'],['الشفاء العاجل','a quick recovery']]},
 {id:'pl',name:'Singular ↔ plural',cards:[
 ['طالب','student','pl. طلّاب'],['طالبة','female student','pl. طالبات'],['طبيب','doctor','pl. أطبّاء'],['صديق','friend','pl. أصدقاء'],['سوق','market','pl. أسواق'],['مطعم','restaurant','pl. مطاعم'],['زبون','customer','pl. زبائن'],['فاكهة','fruit','pl. فواكه'],['زهرة','flower','pl. أزهار / زهور'],['روضة','garden','pl. رياض'],['طاولة','table','pl. طاولات'],['مهندس','engineer','dual مهندسان · pl. مهندسون'],['مهندسة','engineer (f.)','dual مهندستان · pl. مهندسات'],['كتاب','book','pl. كُتُب'],['بيت','house','pl. بيوت'],['قمر','moon','pl. أقمار'],['شجرة','tree','pl. أشجار'],['مقعد','seat','pl. مقاعد'],['ساعة','hour','dual ساعتان · pl. ساعات'],['شخص','person','pl. أشخاص']]},
@@ -892,8 +892,8 @@ function startDeck(i){const d=DECKS[i];const all=d.cards.map((c,j)=>({id:d.id+j,
   fs={d,q:order,i:0,flip:false,known:0,total:order.length,seen:0,first:0,missed:new Set()};$('deckList').style.display='none';$('cardView').style.display='block';$('cDone').style.display='none';$('fcard').style.display='';renderCard()}
 function renderCard(){const c=fs.q[0];const en=$('enFirst').checked;
   $('cn').textContent=`${fs.seen} / ${fs.total} done`;$('cbar').style.width=(fs.seen/fs.total*100)+'%';
-  const front=en?`<div class="mid">${esc(c.e)}</div>`:`<div class="big" lang="ar">${c.a}</div>`;
-  const back=en?`<div class="big" lang="ar">${c.a}</div>`:`<div class="mid">${esc(c.e)}</div>`;
+  const front=en?`<div class="mid">${fmtE(c.e)}</div>`:`<div class="big" lang="ar">${c.a}</div>`;
+  const back=en?`<div class="big" lang="ar">${c.a}</div>`:`<div class="mid">${fmtE(c.e)}</div>`;
   $('fcard').innerHTML=`<div>${front}${fs.flip?`<div style="margin-top:14px">${back}</div>${c.x?`<div class="x">${fmtE(c.x)}</div>`:''}`:'<div class="hint2">Tap to show the answer</div>'}</div>`;
   $('fcard').setAttribute('aria-label',fs.flip?'Card, answer showing':'Card, tap to show the answer');
   $('fbtns').style.visibility=fs.flip?'visible':'hidden'}
